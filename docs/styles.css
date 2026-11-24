@@ -227,3 +227,12 @@ img { display: block; }
   .order { grid-area: order; }
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Phones: a shorter sticky header (the name row scrolls away, search and aisles stay) and finger-sized controls */
+@media (max-width: 720px) {
+  .bar { top: -58px; }
+  .brand { min-height: 44px; }
+  .zip { height: 44px; }
+  .cats a { min-height: 44px; }
+  .receipt-head .close { min-width: 44px; min-height: 44px; }
+}
