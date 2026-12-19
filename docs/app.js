@@ -21,7 +21,8 @@ let zip = store.get("bc-zip", "21218");
 let live = false; // true when a Basket Compare server with real store connections is answering
 
 await E.load();
-try {
+// GitHub Pages has no same-origin API. Keep the server probe for self-hosted installs.
+if (!location.hostname.endsWith(".github.io")) try {
   const r = await fetch("api/status");
   if (r.ok && (r.headers.get("content-type") || "").includes("json")) live = !(await r.json()).demo_mode;
 } catch { /* static hosting: run in the browser */ }
