@@ -234,7 +234,9 @@ function addToBasket(item) {
   const line = basket.find((b) => b.id === item.id);
   line ? line.qty++ : basket.push({ id: item.id, qty: 1 });
   store.set("bc-basket", basket); renderBasket();
-  fab.classList.remove("bump"); void fab.offsetWidth; fab.classList.add("bump");
+  const M = window.LabMotion, pic = $(".product-icon img");
+  if (M && !M.off() && pic) M.arc($("#add") || pic, fab, pic); // the item flies to the basket, which gives a little as it lands
+  else { fab.classList.remove("bump"); void fab.offsetWidth; fab.classList.add("bump"); }
   toast(`Added ${item.name.toLowerCase()} to your basket`);
 }
 function openDrawer(open) {
